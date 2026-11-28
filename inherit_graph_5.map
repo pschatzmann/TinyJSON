@@ -1,0 +1,9 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" href="$classTinyJSON_1_1Source.html" title="Byte source for Reader::parse(). Implement read() to deliver bytes. read() returns a byte 0...." alt="" coords="5,57,139,85"/>
+<area shape="rect" id="Node000001" href="$classTinyJSON_1_1ArduinoSource.html" title="Source over an Arduino Stream (Serial, WiFiClient, ...). A missing byte is reported as kTimeout,..." alt="" coords="204,5,388,33"/>
+<area shape="poly" id="edge3_Node000000_Node000001" title=" " alt="" coords="149,51,235,32,231,35,150,56"/>
+<area shape="rect" id="Node000002" href="$classTinyJSON_1_1BufferSource.html" title="Source over a caller&#45;owned buffer. Reads the bytes once, from start to end." alt="" coords="210,57,382,85"/>
+<area shape="poly" id="edge4_Node000000_Node000002" title=" " alt="" coords="154,69,212,70,207,72,154,74"/>
+<area shape="rect" id="Node000003" href="$classTinyJSON_1_1StreamSource.html" title="Adapts any object with an int read() method (returning &#45;1 at end of input). Use it to parse from a st..." alt="" coords="187,109,405,137"/>
+<area shape="poly" id="edge5_Node000000_Node000003" title=" " alt="" coords="150,86,235,108,230,109,149,92"/>
+</map>

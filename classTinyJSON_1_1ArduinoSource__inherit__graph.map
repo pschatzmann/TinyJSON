@@ -1,0 +1,5 @@
+<map id="TinyJSON::ArduinoSource" name="TinyJSON::ArduinoSource">
+<area shape="rect" id="Node000001" title="Source over an Arduino Stream (Serial, WiFiClient, ...). A missing byte is reported as kTimeout,..." alt="" coords="5,81,189,109"/>
+<area shape="rect" id="Node000002" href="$classTinyJSON_1_1Source.html" title="Byte source for Reader::parse(). Implement read() to deliver bytes. read() returns a byte 0...." alt="" coords="30,5,164,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,47,99,82,95,80,95,51"/>
+</map>

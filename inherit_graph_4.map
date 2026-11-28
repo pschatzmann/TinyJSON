@@ -1,0 +1,7 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" href="$classTinyJSON_1_1Sink.html" title="Destination for the Writer. Implement write() to accept bytes; return an Error on failure." alt="" coords="5,32,123,60"/>
+<area shape="rect" id="Node000001" href="$classTinyJSON_1_1BufferSink.html" title="Sink over a caller&#45;owned fixed buffer. Writing past the end fails with BufferTooSmall; the buffer is ..." alt="" coords="171,5,327,33"/>
+<area shape="poly" id="edge1_Node000000_Node000001" title=" " alt="" coords="138,33,173,30,168,31,139,38"/>
+<area shape="rect" id="Node000002" href="$classTinyJSON_1_1PrintSink.html" title="Sink over an Arduino Print (Serial, WiFiClient, ...)." alt="" coords="175,57,322,85"/>
+<area shape="poly" id="edge2_Node000000_Node000002" title=" " alt="" coords="138,53,178,61,172,61,138,59"/>
+</map>

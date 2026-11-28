@@ -1,0 +1,7 @@
+<map id="TinyJSON::Sink" name="TinyJSON::Sink">
+<area shape="rect" id="Node000001" title="Destination for the Writer. Implement write() to accept bytes; return an Error on failure." alt="" coords="113,5,230,33"/>
+<area shape="rect" id="Node000002" href="$classTinyJSON_1_1BufferSink.html" title="Sink over a caller&#45;owned fixed buffer. Writing past the end fails with BufferTooSmall; the buffer is ..." alt="" coords="5,81,162,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="147,42,101,83,98,78,142,44"/>
+<area shape="rect" id="Node000003" href="$classTinyJSON_1_1PrintSink.html" title="Sink over an Arduino Print (Serial, WiFiClient, ...)." alt="" coords="186,81,333,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="200,41,247,81,241,80,198,46"/>
+</map>

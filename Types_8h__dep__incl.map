@@ -1,0 +1,27 @@
+<map id="src/TinyJSON/Types.h" name="src/TinyJSON/Types.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="222,5,380,33"/>
+<area shape="rect" id="Node000002" href="$TinyJSON_8h.html" title=" " alt="" coords="239,232,355,260"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="205,30,151,38,96,49,50,64,33,73,22,83,13,97,9,111,9,124,14,136,35,158,68,179,109,196,153,211,241,234,236,235,152,216,107,201,65,183,32,163,9,138,4,125,3,110,8,95,18,79,30,69,48,59,94,44,150,33,209,27"/>
+<area shape="rect" id="Node000003" href="$Convert_8h.html" title=" " alt="" coords="31,81,203,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="252,41,151,83,148,78,256,37"/>
+<area shape="rect" id="Node000004" href="$Reader_8h.html" title=" " alt="" coords="154,157,320,184"/>
+<area shape="poly" id="edge12_Node000001_Node000004" title=" " alt="" coords="286,44,268,82,253,123,242,158,238,155,247,121,263,80,282,48"/>
+<area shape="rect" id="Node000005" href="$Output_8h.html" title=" " alt="" coords="552,81,717,109"/>
+<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="376,34,577,79,572,81,376,40"/>
+<area shape="rect" id="Node000007" href="$Writer_8h.html" title=" " alt="" coords="395,157,554,184"/>
+<area shape="poly" id="edge17_Node000001_Node000007" title=" " alt="" coords="395,36,432,53,462,79,472,98,478,119,478,158,474,155,472,120,468,100,458,83,429,58,395,41"/>
+<area shape="rect" id="Node000008" href="$Scanner_8h.html" title=" " alt="" coords="277,81,448,109"/>
+<area shape="poly" id="edge13_Node000001_Node000008" title=" " alt="" coords="322,42,354,81,349,80,321,48"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="120,122,128,154,145,183,165,200,189,214,241,235,236,235,186,219,162,205,140,186,123,156,118,127"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="152,114,218,155,213,157,151,120"/>
+<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="259,194,289,233,284,231,256,199"/>
+<area shape="poly" id="edge7_Node000005_Node000002" title=" " alt="" coords="713,111,750,124,780,140,790,150,796,161,795,173,787,186,765,198,724,208,606,225,471,237,356,245,356,239,471,232,606,220,723,203,763,193,783,182,790,172,790,162,786,153,777,144,748,128,712,116"/>
+<area shape="rect" id="Node000006" href="$Arduino_8h.html" title=" " alt="" coords="579,157,749,184"/>
+<area shape="poly" id="edge8_Node000005_Node000006" title=" " alt="" coords="647,121,661,157,656,155,644,126"/>
+<area shape="poly" id="edge10_Node000005_Node000007" title=" " alt="" coords="595,115,504,159,502,154,589,116"/>
+<area shape="poly" id="edge9_Node000006_Node000006" title=" " alt="" coords="764,158,773,163,776,171,768,181,750,186,749,181,765,177,770,170,769,167,763,164"/>
+<area shape="poly" id="edge11_Node000007_Node000002" title=" " alt="" coords="431,190,329,234,328,229,426,191"/>
+<area shape="poly" id="edge14_Node000008_Node000002" title=" " alt="" coords="357,122,334,185,307,234,304,230,329,183,352,125"/>
+<area shape="poly" id="edge15_Node000008_Node000004" title=" " alt="" coords="330,116,261,159,258,154,325,118"/>
+<area shape="poly" id="edge16_Node000008_Node000007" title=" " alt="" coords="396,115,457,156,452,156,394,120"/>
+</map>
