@@ -11,7 +11,7 @@ A small, header-only JSON reader and writer for Arduino and embedded C++ (C++11)
 - **No heap** for scalar targets, handlers and the parser; output goes to a buffer or a `Print`.
 - **Resumable:** a stream timeout suspends the parser; `resume()` continues.
 - **Complete desktop test suite:** the RFC 8259 corpus, boundary tests, typed targets, streams, the writer,
-  mutation fuzzing and sanitizer runs, all built and run on the desktop with `ctest` (see [Building and testing](docs/building.md)).
+  mutation fuzzing and sanitizer runs, all built and run on the desktop with `ctest` (see [Building and testing](https://github.com/pschatzmann/TinyJSON/wiki/Building-and-Testing)).
 
 ## Quick start
 
@@ -47,16 +47,16 @@ writer.endObject();
 
 ## Documentation
 
-- [Reader](docs/reader.md): paths, typed targets, handlers and nesting depth
-- [Arrays](docs/arrays.md): arrays, allocators and ESP32 PSRAM
-- [Streams](docs/streams.md): timeouts, `resume()` and endless documents
-- [Writer](docs/writer.md): writing JSON
-- [Errors](docs/errors.md): error codes
-- [Configuration](docs/configuration.md): configuration macros
-- [Memory and throughput](docs/memory.md): sizes, stack use and benchmarks
-- [Limitations](docs/limitations.md): what is not supported
-- [Arduino](docs/arduino.md): boards, examples and the desktop emulator
-- [Building and testing](docs/building.md): desktop build, tests and fuzzing
+- [Reader](https://github.com/pschatzmann/TinyJSON/wiki/Reader): paths, typed targets, handlers and nesting depth
+- [Arrays](https://github.com/pschatzmann/TinyJSON/wiki/Arrays): arrays, allocators and ESP32 PSRAM
+- [Streams](https://github.com/pschatzmann/TinyJSON/wiki/Streams): timeouts, `resume()` and endless documents
+- [Writer](https://github.com/pschatzmann/TinyJSON/wiki/Writer): writing JSON
+- [Errors](https://github.com/pschatzmann/TinyJSON/wiki/Errors): error codes
+- [Configuration](https://github.com/pschatzmann/TinyJSON/wiki/Configuration): configuration macros
+- [Memory and throughput](https://github.com/pschatzmann/TinyJSON/wiki/Memory-and-Throughput): sizes, stack use and benchmarks
+- [Limitations](https://github.com/pschatzmann/TinyJSON/wiki/Limitations): what is not supported
+- [Arduino](https://github.com/pschatzmann/TinyJSON/wiki/Arduino): boards, examples and the desktop emulator
+- [Building and testing](https://github.com/pschatzmann/TinyJSON/wiki/Building-and-Testing): desktop build, tests and fuzzing
 - [Specification](https://github.com/pschatzmann/TinyJSON/blob/main/docs/Specification.md): design, decisions and history
 - API reference: built by the Doxygen workflow on every push
 
@@ -72,8 +72,8 @@ git clone https://github.com/pschatzmann/TinyJSON.git
 
 We recommend git: you update to the latest version with `git pull` in the project folder.
 Then include the library in your sketch with `#include <TinyJSON.h>`. The examples are under
-File -> Examples -> TinyJSON. See [docs/arduino.md](docs/arduino.md) for the boards and the
-desktop emulator, and [docs/building.md](docs/building.md) for building and testing on the desktop.
+File -> Examples -> TinyJSON. See [the Arduino page](https://github.com/pschatzmann/TinyJSON/wiki/Arduino) for the boards and the
+desktop emulator, and [the building page](https://github.com/pschatzmann/TinyJSON/wiki/Building-and-Testing) for building and testing on the desktop.
 
 ## License
 

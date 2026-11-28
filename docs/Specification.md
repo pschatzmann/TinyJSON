@@ -1,7 +1,7 @@
 # TinyJSON --- Lightweight JSON Library for Arduino and Embedded C++
 
 **Status:** Proposed specification  
-**Version:** 0.28  
+**Version:** 0.30  
 **Date:** 2026-11-28  
 **Language baseline:** C++11  
 **Primary goal:** Predictable, minimal RAM usage without requiring
@@ -773,4 +773,6 @@ The decisions below remain in force.
 - v0.26: Object sizes on RP2040 measured and added to the memory document and the spec.
 - v0.27: ESP32 tested on hardware (a DevKit with a CP2102 bridge): all four examples run with the same results as on the RP2040, including the two-document stream. ESP32 object sizes added.
 - v0.28: Arduino Nano (CH340, old bootloader) tested on hardware: all four examples run. The README drops the C++11 and Docs badges and lists the complete desktop test suite in its overview.
+- v0.29: The documentation chapters moved from docs/ to the GitHub wiki (https://github.com/pschatzmann/TinyJSON/wiki), each without its duplicated title. The README links to the wiki; this specification stays in docs/ and is linked from the README.
+- v0.30: The Doxygen workflow deploys the HTML to a `doxygen` branch on pushes to `main`, as arduino-audio-tools does. Every push builds the docs; the HTML is also uploaded as an artifact.
 
