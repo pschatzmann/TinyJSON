@@ -55,6 +55,15 @@
 #if TinyJSON_MAX_DEPTH < 1 || TinyJSON_MAX_DEPTH > 200
 #error "TinyJSON_MAX_DEPTH must be between 1 and 200"
 #endif
+// Character that separates a parent key from a child key in a path, e.g. "battery/voltage"
+// with '/'. Default '.'. It must not be one of the characters the path syntax uses.
+#ifndef TinyJSON_PATH_SEPARATOR
+#define TinyJSON_PATH_SEPARATOR '.'
+#endif
+#if TinyJSON_PATH_SEPARATOR == '[' || TinyJSON_PATH_SEPARATOR == ']' || TinyJSON_PATH_SEPARATOR == '\\' || TinyJSON_PATH_SEPARATOR == 0
+#error "TinyJSON_PATH_SEPARATOR must not be '[', ']', '\\' or NUL"
+#endif
+
 #if TinyJSON_MAX_VALUE_LENGTH < 1
 #error "TinyJSON_MAX_VALUE_LENGTH must be at least 1"
 #endif

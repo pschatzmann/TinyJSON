@@ -27,3 +27,11 @@ if(TINYJSON_SANITIZE)
     target_compile_options(tinyjson_fuzz PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer)
     target_link_options(tinyjson_fuzz PRIVATE -fsanitize=address,undefined)
 endif()
+
+# The same harness with a different path separator ('/' instead of '.').
+add_executable(tinyjson_tests_separator main.cpp test_separator.cpp)
+target_link_libraries(tinyjson_tests_separator PRIVATE TinyJSON)
+target_compile_definitions(tinyjson_tests_separator PRIVATE TinyJSON_PATH_SEPARATOR='/')
+target_compile_options(tinyjson_tests_separator PRIVATE -Wall -Wextra -Wpedantic)
+add_test(NAME tinyjson_separator_tests COMMAND tinyjson_tests_separator)
+

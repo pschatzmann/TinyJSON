@@ -457,3 +457,55 @@ TJ_TEST(resume_without_parse_is_invalid_state) {
     TinyJSON::Reader r;
     TJ_CHECK(r.resume().error == TinyJSON::Error::InvalidState);
 }
+
+TJ_TEST(path_separator_can_be_changed_at_runtime) {
+    float voltage = 0;
+    TinyJSON::Reader r;
+    TJ_CHECK(r.pathSeparator() == '.');
+    TJ_CHECK(r.setPathSeparator('/').ok());
+    TJ_CHECK(r.pathSeparator() == '/');
+    TJ_CHECK(r.on("battery/voltage", voltage).ok());
+    const char* json = "{\"battery\":{\"voltage\":3.7}}";
+    TJ_CHECK(r.parse(json, strlen(json)).ok());
+    TJ_CHECK(voltage > 3.69f && voltage < 3.71f);
+}
+
+TJ_TEST(path_separator_change_applies_to_registered_paths) {
+    // "a.b" is a nested path under '.', but a single key under '/'.
+    int32_t v = 0;
+    TinyJSON::Reader r;
+    TJ_CHECK(r.on("a.b", v).ok());
+    TJ_CHECK(r.setPathSeparator('/').ok());
+    const char* json = "{\"a.b\":5}";
+    TJ_CHECK(r.parse(json, strlen(json)).ok());
+    TJ_CHECK_EQ(v, 5);
+}
+
+TJ_TEST(path_separator_change_is_refused_if_a_path_becomes_invalid) {
+    // "a/[0]" is valid under '.' (the key is "a/"), but not under '/'.
+    int32_t v = 0;
+    TinyJSON::Reader r;
+    TJ_CHECK(r.on("a/[0]", v).ok());
+    TJ_CHECK(r.setPathSeparator('/').error == TinyJSON::Error::UnexpectedCharacter);
+    TJ_CHECK(r.pathSeparator() == '.');
+}
+
+TJ_TEST(path_separator_rejects_reserved_characters) {
+    TinyJSON::Reader r;
+    TJ_CHECK(r.setPathSeparator('[').error == TinyJSON::Error::UnexpectedCharacter);
+    TJ_CHECK(r.setPathSeparator(']').error == TinyJSON::Error::UnexpectedCharacter);
+    TJ_CHECK(r.setPathSeparator('\\').error == TinyJSON::Error::UnexpectedCharacter);
+    TJ_CHECK(r.setPathSeparator(0).error == TinyJSON::Error::UnexpectedCharacter);
+    TJ_CHECK(r.pathSeparator() == '.');
+}
+
+TJ_TEST(path_separator_cannot_change_during_a_parse) {
+    TinyJSON::Reader r;
+    TinyJSON::Status during;
+    auto h = [&](const TinyJSON::Value&) { during = r.setPathSeparator('/'); };
+    TJ_CHECK(r.on("a", h).ok());
+    const char* json = "{\"a\":1}";
+    TJ_CHECK(r.parse(json, strlen(json)).ok());
+    TJ_CHECK(during.error == TinyJSON::Error::InvalidState);
+    TJ_CHECK(r.pathSeparator() == '.');
+}

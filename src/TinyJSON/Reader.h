@@ -113,7 +113,7 @@ const uint8_t kMaxSegName = 200;
 const uint8_t kMaxSegments = 200;
 
 // Parses one segment at p[i]; advances i. Returns false on syntax error.
-inline bool parseSeg(const char* p, size_t& i, Seg& s) {
+inline bool parseSeg(const char* p, size_t& i, Seg& s, char sep) {
     if (p[i] == '[') {
         ++i;
         if (p[i] == ']') {
@@ -136,7 +136,7 @@ inline bool parseSeg(const char* p, size_t& i, Seg& s) {
         return true;
     }
     size_t start = i;
-    while (p[i] != 0 && p[i] != '.' && p[i] != '[') ++i;
+    while (p[i] != 0 && p[i] != sep && p[i] != '[') ++i;
     size_t len = i - start;
     if (len == 0 || len > kMaxSegName) return false;
     s.kind = kSegKey;
@@ -146,7 +146,7 @@ inline bool parseSeg(const char* p, size_t& i, Seg& s) {
 }
 
 // Checks path syntax and counts segments. The empty path is the root (0 segments).
-inline bool validatePath(const char* p, uint8_t& count) {
+inline bool validatePath(const char* p, uint8_t& count, char sep) {
     count = 0;
     if (p == 0) return false;
     if (p[0] == 0) return true;
@@ -154,11 +154,11 @@ inline bool validatePath(const char* p, uint8_t& count) {
     Seg s;
     while (p[i] != 0) {
         if (count >= kMaxSegments) return false;
-        if (!parseSeg(p, i, s)) return false;
+        if (!parseSeg(p, i, s, sep)) return false;
         ++count;
-        if (p[i] == '.') {
+        if (p[i] == sep) {
             ++i;
-            if (p[i] == 0 || p[i] == '[' || p[i] == '.') return false;
+            if (p[i] == 0 || p[i] == '[' || p[i] == sep) return false;
         } else if (p[i] != 0 && p[i] != '[') {
             return false;
         }
@@ -167,12 +167,12 @@ inline bool validatePath(const char* p, uint8_t& count) {
 }
 
 // Returns segment number r (0-based) of a validated path.
-inline bool segAt(const char* p, uint8_t r, Seg& s) {
+inline bool segAt(const char* p, uint8_t r, Seg& s, char sep) {
     size_t i = 0;
     for (uint8_t k = 0;; ++k) {
         if (p[i] == 0) return false;
-        if (k > 0 && p[i] == '.') ++i;
-        if (!parseSeg(p, i, s)) return false;
+        if (k > 0 && p[i] == sep) ++i;
+        if (!parseSeg(p, i, s, sep)) return false;
         if (k == r) return true;
     }
 }
@@ -333,12 +333,35 @@ public:
     static_assert(MaxDepth >= 1 && MaxDepth <= 200, "MaxDepth must be between 1 and 200");
 
 public:
+    // The character that separates parent and child keys in paths. Starts as
+    // TinyJSON_PATH_SEPARATOR. May be changed between parses: every registered path is
+    // checked against the new separator, and the change is refused (keeping the old one)
+    // if a path would become invalid. During a parse the call returns InvalidState.
+    Status setPathSeparator(char sep) {
+        if (running_) return makeStatus(Error::InvalidState, cur_.pos);
+        if (sep == '[' || sep == ']' || sep == '\\' || sep == 0) {
+            return makeStatus(Error::UnexpectedCharacter, 0);
+        }
+        uint8_t counts[TinyJSON_MAX_PATHS];
+        for (uint8_t p = 0; p < count_; ++p) {
+            if (!detail::validatePath(entries_[p].path, counts[p], sep)) {
+                return makeStatus(Error::UnexpectedCharacter, 0);
+            }
+        }
+        for (uint8_t p = 0; p < count_; ++p) entries_[p].nseg = counts[p];
+        pathSeparator_ = sep;
+        return makeStatus(Error::None, 0);
+    }
+
+    char pathSeparator() const { return pathSeparator_; }
+
     BasicReader() : count_(0), depth_(0), state_(kValue), started_(false), resumable_(false),
                running_(false), valueMask_(0), chunkMask_(0), keyMask_(0),
                fullMask_(0), valLen_(0), chunkLen_(0), tok_(kTokNone), tokDone_(false),
                tokIsKey_(false), tokRaw_(false), tokChunks_(false), tokType_(Type::Null),
                word_(0), phase_(0), wordIndex_(0), hexCount_(0), hexValue_(0), high_(0) {
         for (uint8_t i = 0; i < (MaxDepth + 7) / 8; ++i) kind_[i] = 0;
+        pathSeparator_ = TinyJSON_PATH_SEPARATOR;
         failure_ = Error::None;
         stringTargetMask_ = 0;
         chunkFirst_ = false;
@@ -440,7 +463,7 @@ private:
     Status addPath(const char* path, void* obj, ValueCall vc, ChunkCall cc, bool text, ResetCall rc) {
         if (running_) return makeStatus(Error::InvalidState, 0);
         uint8_t n = 0;
-        if (!detail::validatePath(path, n)) return makeStatus(Error::UnexpectedCharacter, 0);
+        if (!detail::validatePath(path, n, pathSeparator_)) return makeStatus(Error::UnexpectedCharacter, 0);
         for (uint8_t p = 0; p < count_; ++p) {
             if (detail::samePath(entries_[p].path, path)) return makeStatus(Error::InvalidState, 0);
         }
@@ -521,7 +544,7 @@ private:
                 child = full ? kFired : 0;
             } else if (r != kDead && r != kFired) {
                 detail::Seg s;
-                if (detail::segAt(e.path, r, s)) {
+                if (detail::segAt(e.path, r, s, pathSeparator_)) {
                     bool hit = inObject
                                    ? (s.kind == detail::kSegKey && ((keyMask_ >> p) & 1u) != 0)
                                    : (s.kind == detail::kSegAny ||
@@ -594,7 +617,7 @@ private:
             const uint8_t r = reach_[p][depth_];
             if (r == kDead || r == kFired) continue;
             detail::Seg s;
-            if (detail::segAt(entries_[p].path, r, s) && s.kind == detail::kSegKey) {
+            if (detail::segAt(entries_[p].path, r, s, pathSeparator_) && s.kind == detail::kSegKey) {
                 keyPtr_[p] = s.name;
                 keyLen_[p] = s.len;
                 keyPos_[p] = 0;
@@ -902,6 +925,7 @@ private:
 
     Entry entries_[TinyJSON_MAX_PATHS];
     uint8_t count_;
+    char pathSeparator_;
     uint8_t reach_[TinyJSON_MAX_PATHS][MaxDepth + 1u];
     uint16_t index_[MaxDepth + 1u];
     uint8_t kind_[(MaxDepth + 7u) / 8u];

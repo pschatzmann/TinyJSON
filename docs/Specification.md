@@ -1,7 +1,7 @@
 # TinyJSON --- Lightweight JSON Library for Arduino and Embedded C++
 
 **Status:** Proposed specification  
-**Version:** 0.31  
+**Version:** 0.33  
 **Date:** 2026-11-28  
 **Language baseline:** C++11  
 **Primary goal:** Predictable, minimal RAM usage without requiring
@@ -255,7 +255,7 @@ TinyJSON::Status st2 = reader.parse(json, jsonLength);  // in-memory buffer
 Requirements:
 
 - **Single pass.** Each input byte is read once. There is no second scan and no whole-document buffer.
-- **Path syntax.** Object keys are separated by `.`. `[n]` addresses an exact array index, `[]` any index. The empty path `""` is the root value. Keys containing `.`, `[`, `]` or a backslash cannot be addressed in this version. Path strings are stored by pointer and must remain valid until the reader is destroyed or re-registered.
+- **Path syntax.** Object keys are separated by the path separator `TinyJSON_PATH_SEPARATOR` (default `.`; for example `/` gives `battery/voltage`). It can be changed at run time with `setPathSeparator()`, outside a parse; registered paths are re-checked and a change that would make one invalid is refused. `[n]` addresses an exact array index, `[]` any index. The empty path `""` is the root value. Keys containing `.`, `[`, `]` or a backslash cannot be addressed in this version. Path strings are stored by pointer and must remain valid until the reader is destroyed or re-registered.
 - **Registration.** `on()` and `onString()` are valid only outside a parse; during a parse they return `InvalidState`. Registering the same path twice returns `InvalidState`. More than `TinyJSON_MAX_PATHS` registrations (default 8) return `BufferTooSmall`. A malformed path returns `UnexpectedCharacter`.
 - **Handler storage.** Handlers are stored by reference, with a function-pointer trampoline and an object pointer. No heap is used. The callable must be a named lvalue that outlives the parse. Passing a temporary (for example an inline lambda) is a compile error, so a dangling reference cannot happen silently.
 - **Handler return.** A handler returns `void` or `bool`. Returning `false` aborts the parse; `parse()` returns `Error::Aborted`.
@@ -733,7 +733,7 @@ The decisions below remain in force.
     `double` results differ in about 35% of cases, by at most 4 ulp.
   - Booleans convert only from `true`/`false`; `null` converts to nothing (`TypeMismatch`).
   - Float conversions are compiled only when `TinyJSON_ENABLE_FLOAT` is 1.
-- **D8 Configuration.** `Config.h` supplies defaults: `TinyJSON_MAX_DEPTH` 8 (1..200), `TinyJSON_MAX_PATHS` 8 (1..32), `TinyJSON_MAX_VALUE_LENGTH` 32, `TinyJSON_CHUNK_LENGTH` 16, `TinyJSON_ENABLE_UNICODE` 1, `TinyJSON_ENABLE_FLOAT` 1, `TinyJSON_STRICT_UTF8` 1, `TinyJSON_ENABLE_STD_STRING` 0, `TinyJSON_ENABLE_STD_VECTOR` 0, `TinyJSON_ENABLE_ARDUINO` 1. With `TinyJSON_ENABLE_UNICODE` 0, `\u` escapes are syntax-checked by the scanner but `decode()` returns `InvalidUnicode`.
+- **D8 Configuration.** `Config.h` supplies defaults: `TinyJSON_MAX_DEPTH` 8 (1..200), `TinyJSON_MAX_PATHS` 8 (1..32), `TinyJSON_MAX_VALUE_LENGTH` 32, `TinyJSON_CHUNK_LENGTH` 16, `TinyJSON_PATH_SEPARATOR` `'.'`, `TinyJSON_ENABLE_UNICODE` 1, `TinyJSON_ENABLE_FLOAT` 1, `TinyJSON_STRICT_UTF8` 1, `TinyJSON_ENABLE_STD_STRING` 0, `TinyJSON_ENABLE_STD_VECTOR` 0, `TinyJSON_ENABLE_ARDUINO` 1. With `TinyJSON_ENABLE_UNICODE` 0, `\u` escapes are syntax-checked by the scanner but `decode()` returns `InvalidUnicode`.
 - **D9 Writer overloads.** Overloads exist for `bool`, `int`, `unsigned`, `long`, `unsigned long`, `long long`, `unsigned long long`, `float`, `double` (if enabled), `const char*` and `StringView`, each with and without a key. Floats are written with at most 6 fractional digits (trailing zeros trimmed); magnitudes below 1e-6 or at/above 1e12 use exponent form (`1.5e-7`). NaN and infinities give `InvalidNumber`.
 - **D10 Writer strings.** a double quote, a backslash and control characters are escaped (`\n`, `\t`, etc., otherwise `\u00XX`). With strict UTF-8, invalid input gives `InvalidUtf8`.
 - **D11 Writer state.** Errors are sticky: the first error is kept and later calls are no-ops. `status().position` is the output byte count at the time of the error. Pretty printing is not implemented.
@@ -776,4 +776,6 @@ The decisions below remain in force.
 - v0.29: The documentation chapters moved from docs/ to the GitHub wiki (https://github.com/pschatzmann/TinyJSON/wiki), each without its duplicated title. The README links to the wiki; this specification stays in docs/ and is linked from the README.
 - v0.30: The Doxygen workflow deploys the HTML to a `doxygen` branch on pushes to `main`, as arduino-audio-tools does. Every push builds the docs; the HTML is also uploaded as an artifact.
 - v0.31: `.github/FUNDING.yml` copied from arduino-audio-tools (Buy Me a Coffee and PayPal links).
+- v0.32: The path separator is configurable: `TinyJSON_PATH_SEPARATOR` (default `.`). It must not be `[`, `]`, a backslash or NUL. A separate test executable covers the `/` separator.
+- v0.33: `Reader::setPathSeparator(char)` changes the separator at run time (outside a parse). Registered paths are re-checked; a change that would make one invalid is refused. `pathSeparator()` returns the current value.
 
