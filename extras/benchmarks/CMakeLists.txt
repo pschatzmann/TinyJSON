@@ -1,0 +1,5 @@
+add_executable(tinyjson_bench bench.cpp)
+target_link_libraries(tinyjson_bench PRIVATE TinyJSON)
+if(NOT MSVC)
+    target_compile_options(tinyjson_bench PRIVATE -Wall -Wextra)
+endif()

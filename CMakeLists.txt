@@ -1,0 +1,25 @@
+cmake_minimum_required(VERSION 3.10)
+project(TinyJSON VERSION 0.1.0 LANGUAGES CXX)
+
+# Header-only library target. Usage: target_link_libraries(app PRIVATE TinyJSON)
+add_library(TinyJSON INTERFACE)
+target_include_directories(TinyJSON INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+target_compile_features(TinyJSON INTERFACE cxx_std_11)
+
+if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR)
+    option(TINYJSON_BUILD_TESTS "Build the host tests and desktop examples" ON)
+else()
+    option(TINYJSON_BUILD_TESTS "Build the host tests and desktop examples" OFF)
+endif()
+option(TINYJSON_SANITIZE "Build tests with AddressSanitizer and UBSan" OFF)
+option(TINYJSON_BUILD_BENCHMARKS "Build the throughput benchmark (not run by ctest)" OFF)
+
+if(TINYJSON_BUILD_TESTS)
+    enable_testing()
+    add_subdirectory(test)
+    add_subdirectory(examples)
+endif()
+
+if(TINYJSON_BUILD_BENCHMARKS)
+    add_subdirectory(extras/benchmarks)
+endif()

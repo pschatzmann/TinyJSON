@@ -1,0 +1,23 @@
+# Build output
+build/
+build-*/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+Testing/
+*.o
+*.obj
+*.su
+
+# Generated documentation (rebuilt by the Doxygen workflow)
+docs/html/
+
+# Editors and tools
+.vscode/
+.idea/
+.cache/
+*.swp
+*~
+.DS_Store
