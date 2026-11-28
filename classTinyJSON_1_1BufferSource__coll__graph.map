@@ -1,5 +1,0 @@
-<map id="TinyJSON::BufferSource" name="TinyJSON::BufferSource">
-<area shape="rect" id="Node000001" title="Source over a caller&#45;owned buffer. Reads the bytes once, from start to end." alt="" coords="5,81,178,109"/>
-<area shape="rect" id="Node000002" href="$classTinyJSON_1_1Source.html" title="Byte source for Reader::parse(). Implement read() to deliver bytes. read() returns a byte 0...." alt="" coords="25,5,158,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="93,47,94,82,89,80,90,51"/>
-</map>
