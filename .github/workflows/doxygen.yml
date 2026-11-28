@@ -21,6 +21,14 @@ jobs:
           sudo install -m 755 "doxygen-${V}/bin/doxygen" /usr/local/bin/doxygen
           doxygen --version
 
+      - name: Install Graphviz
+        # Doxyfile sets HAVE_DOT = YES; without the dot tool, Doxygen silently
+        # drops the class inheritance and collaboration graphs.
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y graphviz
+          dot -V
+
       - name: Generate documentation
         run: doxygen Doxyfile
 
