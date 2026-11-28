@@ -10,10 +10,11 @@ var searchData=
   ['tinyjson_5fmax_5fdepth_7',['TinyJSON_MAX_DEPTH',['../Config_8h.html#a9f5f29c2bb31babe3c1e157f664f2bbb',1,'Config.h']]],
   ['tinyjson_5fmax_5fpaths_8',['TinyJSON_MAX_PATHS',['../Config_8h.html#a22729c9e5aba3ad8f819ae7cba4c826b',1,'Config.h']]],
   ['tinyjson_5fmax_5fvalue_5flength_9',['TinyJSON_MAX_VALUE_LENGTH',['../Config_8h.html#a31f7a69bf9de1aa8a6dec5cbaf68dc42',1,'Config.h']]],
-  ['tinyjson_5fscalar_5ftarget_10',['TINYJSON_SCALAR_TARGET',['../Reader_8h.html#a4a851692dd7579c3dea3ad898746f947',1,'Reader.h']]],
-  ['tinyjson_5fstrict_5futf8_11',['TinyJSON_STRICT_UTF8',['../Config_8h.html#a283f4d512369925f2fdfe1a437603816',1,'Config.h']]],
-  ['trailingdata_12',['TrailingData',['../namespaceTinyJSON.html#aa5613c9d073080ecbe75955bed1b2647aedadb80ff5cc940c2d5eb3190ca47e60',1,'TinyJSON']]],
-  ['type_13',['type',['../classTinyJSON_1_1Value.html#a8863a9f9f80f353b4647d510fd8b8336',1,'TinyJSON::Value::type()'],['../namespaceTinyJSON.html#ad6e4da3d854b15da39df2e9c70f6c0ec',1,'TinyJSON::Type']]],
-  ['typemismatch_14',['TypeMismatch',['../namespaceTinyJSON.html#aa5613c9d073080ecbe75955bed1b2647a2782c4707c245684aa95545098e1b70b',1,'TinyJSON']]],
-  ['types_2eh_15',['Types.h',['../Types_8h.html',1,'']]]
+  ['tinyjson_5fpath_5fseparator_10',['TinyJSON_PATH_SEPARATOR',['../Config_8h.html#a665427d26b0ae6137954ef7720110797',1,'Config.h']]],
+  ['tinyjson_5fscalar_5ftarget_11',['TINYJSON_SCALAR_TARGET',['../Reader_8h.html#a4a851692dd7579c3dea3ad898746f947',1,'Reader.h']]],
+  ['tinyjson_5fstrict_5futf8_12',['TinyJSON_STRICT_UTF8',['../Config_8h.html#a283f4d512369925f2fdfe1a437603816',1,'Config.h']]],
+  ['trailingdata_13',['TrailingData',['../namespaceTinyJSON.html#aa5613c9d073080ecbe75955bed1b2647aedadb80ff5cc940c2d5eb3190ca47e60',1,'TinyJSON']]],
+  ['type_14',['type',['../classTinyJSON_1_1Value.html#a8863a9f9f80f353b4647d510fd8b8336',1,'TinyJSON::Value::type()'],['../namespaceTinyJSON.html#ad6e4da3d854b15da39df2e9c70f6c0ec',1,'TinyJSON::Type']]],
+  ['typemismatch_15',['TypeMismatch',['../namespaceTinyJSON.html#aa5613c9d073080ecbe75955bed1b2647a2782c4707c245684aa95545098e1b70b',1,'TinyJSON']]],
+  ['types_2eh_16',['Types.h',['../Types_8h.html',1,'']]]
 ];
