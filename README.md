@@ -58,7 +58,7 @@ writer.endObject();
 - [Arduino](https://github.com/pschatzmann/TinyJSON/wiki/Arduino): boards, examples and the desktop emulator
 - [Building and testing](https://github.com/pschatzmann/TinyJSON/wiki/Building-and-Testing): desktop build, tests and fuzzing
 - [Specification](https://github.com/pschatzmann/TinyJSON/blob/main/docs/Specification.md): design, decisions and history
-- API reference: built by the Doxygen workflow on every push
+- [Class documentation (Doxygen)](https://pschatzmann.github.io/TinyJSON/annotated.html): every class and struct, built on each push
 
 ## Arduino Installation
 
