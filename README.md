@@ -15,6 +15,8 @@ A small, header-only JSON reader and writer for Arduino and embedded C++ (C++11)
 
 ## Quick start
 
+Reading:
+
 ```cpp
 #include <TinyJSON.h>
 
